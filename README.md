@@ -35,9 +35,20 @@ A pipeline of cooperating agents (Intake → Context → Planner → Router → 
 git clone https://github.com/naveenmuppana/agent-forge.git
 cd agent-forge
 pip install -r requirements.txt
-# Configure your .env file
+cp .env.example .env   # then fill in your keys
 uvicorn agent_service:app --reload
 ```
+
+### ⚙️ Configuration
+Set these in `.env` (see [.env.example](.env.example)):
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `OPENAI_API_KEY` | Yes | OpenAI API access |
+| `MONGODB_URI` | No | MongoDB Atlas connection. Without it, task state is kept in memory (lost on restart) and RAG / document questions are unavailable |
+| `MONGODB_VECTOR_INDEX` | No | Vector index name (default `vector_index`) |
+| `ASSISTANT_DB` | No | Database name (default `assistant_db`) |
+| `MONGODB_TLS_CA_FILE` | No | Custom CA bundle for the MongoDB TLS connection |
 
 ---
 
